@@ -25,5 +25,11 @@ Para este ejercicio se utilizarán dos estructuras de documentos con el objetivo
 **Nota: debe cumplir con los requisitos mencionados anteriormente**
 ## Creación de la estructura de carpetas inicial
 Deberá crear una carpeta llamada **proyectoFacturacion** y en esta carpeta crear dos carpetas (proyectos individuales) server (backend en Node) y el client (frontend en angular). Al abrir la carpeta **proyectoFacturacion** en visual studio debe visualizar lo siguiente:
-![](https://fyourd.co/utn/paso1.png)
+
+![](https://fyourd.co/utn/paso2.png)
+
+## Creación del proyecto Node (servidor)
+**Nota:** si desea cambiar el estilo (colores) de la terminal, [seguir los pasos en este link](https://glitchbone.github.io/vscode-base16-term/#/)
+
+Para iniciar el proyecto desde la terminal vamos a proceder a crear el proyecto en la carpeta **server**, con el siguiente comando "npm init" para crear el proyecto de Node
 
