@@ -21,7 +21,7 @@ Para este ejercicio se utilizarán dos estructuras de documentos con el objetivo
   * Precio Unitario
   * Cantidad de artículos 
 
-# Creación de BackEnd (Proyecto en Node)
+# Creación del BackEnd (Proyecto en Node)
 **Nota: debe cumplir con los requisitos mencionados anteriormente**
 ## Creación de la estructura de carpetas inicial
 Deberá crear una carpeta llamada **proyectoFacturacion** y en esta carpeta crear dos carpetas (proyectos individuales) server (backend en Node) y el client (frontend en angular). Al abrir la carpeta **proyectoFacturacion** en visual studio debe visualizar lo siguiente:
