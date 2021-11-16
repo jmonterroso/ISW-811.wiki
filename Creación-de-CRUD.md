@@ -31,5 +31,18 @@ Deberá crear una carpeta llamada **proyectoFacturacion** y en esta carpeta crea
 ## Creación del proyecto Node (servidor)
 **Nota:** si desea cambiar el estilo (colores) de la terminal, [seguir los pasos en este link](https://glitchbone.github.io/vscode-base16-term/#/)
 
-Para iniciar el proyecto desde la terminal vamos a proceder a crear el proyecto en la carpeta **server**, con el siguiente comando "npm init" para crear el proyecto de Node
+Para iniciar el proyecto desde la terminal vamos a proceder a crear el proyecto en la carpeta **server**, con el siguiente comando "npm init" para crear el proyecto de Node e indicar la información de:
+* package name
+* version
+* description
+* entry point 
+* test command
+* git repository
+* keywords
+* author
+* license
+
+![](https://fyourd.co/utn/paso3.png)
+
+
 
