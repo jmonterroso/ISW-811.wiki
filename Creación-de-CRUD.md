@@ -345,6 +345,128 @@ La estructura del proyecto debe quedar de la siguiente manera
 
 ![](https://fyourd.co/utn/paso18.png)
 
+De tal forma que:
+* factura.model.ts exporta el modelo de factura a la clase principal: Tutorial.
+* Se crearon 3 componentes: factura-list, factual-details, add-factura.
+* factura.service tiene los métodos para hacer las solicitudes (requests) por HTTP al API creado.
+* app-routing.module.ts define las rutas para cada componente
+* app component contiene el router view y la barra de navegación.
+* app.module.ts contiene la declaración de los componentes y los imports de los módulos necesarios.
+
+
+### Configurar el App Module
+
+Abrir el archivo app.module.ts e importar FormsModule, HttpClientModule
+
+
+```
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+import { AddFacturaComponent } from './components/add-factura/add-factura.component';
+import { FacturaDetailsComponent } from './components/factura-details/factura-details.component';
+import { FacturaListComponent } from './components/factura-list/factura-list.component';
+
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    AddFacturaComponent,
+    FacturaDetailsComponent,
+    FacturaListComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+
+```
+![](https://fyourd.co/utn/paso19.png)
+
+### Definición de las rutas en el AppRoutingModule
+
+Las 3 rutas a definir son:
+
+* /facturas para factura-list component
+* /facturas/:id para factura-details component
+* /factura/add para add-factura component
+
+Por lo que se deberá modificar el archivo **app-routing.module.ts**
+```
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { FacturaListComponent } from './components/factura-list/factura-list.component';
+import { FacturaDetailsComponent } from './components/factura-details/factura-details.component';
+import { AddFacturaComponent } from './components/add-factura/add-factura.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'facturas', pathMatch: 'full' },
+  { path: 'facturas', component: FacturaListComponent },
+  { path: 'facturas/:id', component: FacturaDetailsComponent },
+  { path: 'facturas/add', component: AddFacturaComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+
+![](https://fyourd.co/utn/paso20.png)
+
+### Uso de Bootstrap en nuestro proyecto de Angular
+
+Para agregar la librería de boostrap en nuestro proyecto debemos agregar dos líneas (CSS y JS) de código para boostrap5 en el archivo **index.html**
+
+**CSS**
+```
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+```
+
+**JS**
+```
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">  
+```
+
+Y debe de quedar se la siguiente manera
+
+```
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ProyFacturaCliente</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">  
+
+</head>
+<body>
+  <app-root></app-root>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+</body>
+</html>
+
+```
+![](https://fyourd.co/utn/paso21.png)
+
+
+
 
 
 
