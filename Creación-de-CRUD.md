@@ -1,7 +1,7 @@
 # Creación de CRUD
 Esta guía tiene como objetivo crear un CRUD con Node JS y Angular
 ## Requisitos
-Para la presente guía de debe tener instalado en su sistema operativo Node JS y Mongo DB
+Para la presente guía de debe tener instalado y ejecutando en su sistema operativo Node JS y Mongo DB
 * [Instalador de Node JS](https://nodejs.org/es/download/)
 * [Instalador de Mongo DB](https://docs.mongodb.com/manual/installation/)
 * [Instalador de Visual Studio Code](https://code.visualstudio.com/)
@@ -152,5 +152,48 @@ module.exports.update = async (req, res, next) => {
 
 ```
 ![](https://fyourd.co/utn/paso6.png)
+
+### Creación de las rutas de factura
+Se deberá crea un archivo llamado "facturaRoutes.js" en la carpeta de rutas (routes) y con el siguiente código
+
+```
+//Express para agregar las rutas
+const express = require("express");
+const router = express.Router();
+
+//Factura controller para los métodos definidos
+const facturaController = require("../controllers/facturaController");
+
+//Definición de rutas para cada uno de los verbos para las facturas
+router.get("/", facturaController.get);
+
+router.get("/:id", facturaController.getById);
+
+router.post("/", facturaController.create);
+
+router.delete("/:id", facturaController.delete);
+
+router.put("/:id", facturaController.update);
+
+module.exports = router;
+
+```
+
+![](https://fyourd.co/utn/paso7.png)
+
+### Creación del archivo de variables de entorno
+
+Se debe crear el archivo de variables de entorno con datos iniciales como puerto del servidor, url de conexión de la base de datos 
+
+```
+PORT=8080
+MONGODB_DATABASE=mongodb://127.0.0.1/facturacion
+```
+![](https://fyourd.co/utn/paso8.png)
+
+
+
+
+
 
 
