@@ -542,7 +542,7 @@ const baseUrl = 'http://localhost:8080/facturas/';
 @Injectable({
   providedIn: 'root'
 })
-export class TutorialService {
+export class FacturaService {
 
   constructor(private http: HttpClient) { }
 
@@ -565,8 +565,199 @@ export class TutorialService {
   delete(id: any): Observable<any> {
     return this.http.delete(`${baseUrl}/${id}`);
   }
+}
+```
+
+### Creación de los componentes en Angular
+
+Anteriormente habíamos creado 3 componentes que corresponden a las 3 rutas definidas en **AppRoutingModule**, por lo que vamos a proceder a desarrollar cada uno de los componentes 
+
+**COMPONENTE PARA AGREGAR UNA FACTURA**
+
+Este componentes va a tener un formulario para enviar una nueva factura con 4 campos: 
+* numFactura
+* nomCliente
+* dirCliente
+* telCliente
+
+Y llamará al método de TutorialService.create(), por lo que debemos modificar el archivo **components/add-factura/add-factura.component.ts** con el siguiente código
+
+```
+import { Component, OnInit } from '@angular/core';
+import { Factura } from 'src/app/models/factura.model';
+import { FacturaService } from 'src/app/services/factura.service';
+
+@Component({
+  selector: 'app-add-factura',
+  templateUrl: './add-factura.component.html',
+  styleUrls: ['./add-factura.component.css']
+})
+export class AddFacturaComponent implements OnInit {
+
+  factura: Factura = {
+    numFactura: 1,
+    nomCliente: '',
+    dirCliente: '',
+    telCliente: 0
+  };
+  submitted = false;
+
+  constructor(private facturaService: FacturaService) { }
+
+  ngOnInit(): void {
+  }
+
+  saveFactura(): void {
+    const data = {
+      numFactura: this.factura.numFactura,
+      nomCliente: this.factura.nomCliente,
+      dirCliente: this.factura.dirCliente,
+      telCliente: this.factura.telCliente
+    };
+
+    this.facturaService.create(data)
+      .subscribe({
+        next: (res: any) => {
+          console.log(res);
+          this.submitted = true;
+        },
+        error: (e: any) => console.error(e)
+      });
+  }
+
+  newFactura(): void {
+    this.submitted = false;
+    this.factura = {
+      numFactura: 1,
+      nomCliente: '',
+      dirCliente: '',
+      telCliente: 0
+    };
+  }
 
 }
+```
+Y el archivo **components/add-factura/add-factura.component.html** debe contener el siguiente código
+```
+<div>
+  <div class="submit-form">
+    <div *ngIf="!submitted">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          required
+          [(ngModel)]="tutorial.title"
+          name="title"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input
+          class="form-control"
+          id="description"
+          required
+          [(ngModel)]="tutorial.description"
+          name="description"
+        />
+      </div>
+
+      <button (click)="saveTutorial()" class="btn btn-success">Submit</button>
+    </div>
+
+    <div *ngIf="submitted">
+      <h4>Tutorial was submitted successfully!</h4>
+      <button class="btn btn-success" (click)="newTutorial()">Add</button>
+    </div>
+  </div>
+</div>
+```
+
+y una pequeña modificación en el css de componente (**components/add-tutorial/add-tutorial.component.css**) para que el formulario no abarque toda la página
+
+```
+.submit-form {
+  max-width: 400px;
+  margin: auto;
+}
+```
+
+**COMPONENTE PARA LISTAR TODAS LAS FACTURAS**
+
+Este componente llamará el método del service creado methods:
+
+* getAll()
+
+y también contienen un componente hijo que se llamará factura-details que se creará posteriormente.
+
+El primer archivo a crear será el **components/factura-list/factura-list.component.ts**
+
+```
+import { Component, OnInit } from '@angular/core';
+
+import { Factura } from 'src/app/models/factura.model';
+import { FacturaService } from 'src/app/services/factura.service';
+
+@Component({
+  selector: 'app-factura-list',
+  templateUrl: './factura-list.component.html',
+  styleUrls: ['./factura-list.component.css']
+})
+export class FacturaListComponent  implements OnInit {
+
+  tutorials?: Factura[];
+  currentTutorial: Factura = {};
+  currentIndex = -1;
+  title = '';
+
+  constructor(private facturaService: FacturaService) { }
+
+  ngOnInit(): void {
+    this.retrieveFacturas();
+  }
+
+  retrieveFacturas(): void {
+    this.facturaService.getAll()
+      .subscribe({
+        next: (data) => {
+          this.tutorials = data;
+          console.log(data);
+        },
+        error: (e) => console.error(e)
+      });
+  }
+
+  refreshList(): void {
+    this.retrieveFacturas();
+    this.currentTutorial = {};
+    this.currentIndex = -1;
+  }
+
+  setActiveTutorial(factura: Factura, index: number): void {
+    this.currentTutorial = factura;
+    this.currentIndex = index;
+  }
+
+
+}
+```
+
+Luego debemos modificar el archivo **components/factura-list/factura-list.component.html**
+
+```
+
+```
+
+
+
+
+
+
+
+
 
 
 
