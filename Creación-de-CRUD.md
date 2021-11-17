@@ -300,6 +300,51 @@ Se deben probar los endPoint creados para el proyecto, para lo cual vamos a util
 ![](https://fyourd.co/utn/paso16.png)
 
 
+# Creación del FrontEnd (Proyecto en Angular)
+
+Para la interfaz de usuario se utilizará el Angular y el proyecto quedará en la carpeta **client** 
+
+## Instalación de Angular
+
+Primero de debe instalar Angular CLI para la creación del proyecto
+
+```
+npm install -g @angular/cli
+```
+## Creación del proyecto en Angular
+
+Para la creación del proyecto en Angular debemos abrir otra terminar en Visual Studio Code (la terminal actual se esta usando para ejecutar el servidor en node)
+
+```
+ng new proyFacturaCliente
+? Would you like to add Angular routing? Yes
+? Which stylesheet format would you like to use? CSS
+```
+
+![](https://fyourd.co/utn/paso17.png)
+
+### Generación de componentes y servicios
+
+Se procede a la creación de los modelos, componentes y servicios desde la terminal y en la carpeta del proyecto proyFacturaCliente
+
+**Modelos**
+```
+ng g class models/factura --type=model
+```
+**Compomentes**
+```
+ng g c components/add-factura
+ng g c components/factura-details
+ng g c components/factura-list
+```
+**Servicios**
+```
+ng g s services/factura
+```
+La estructura del proyecto debe quedar de la siguiente manera
+
+![](https://fyourd.co/utn/paso18.png)
+
 
 
 
