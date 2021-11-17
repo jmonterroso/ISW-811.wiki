@@ -748,8 +748,236 @@ export class FacturaListComponent  implements OnInit {
 Luego debemos modificar el archivo **components/factura-list/factura-list.component.html**
 
 ```
+<div class="list row">
+  
+    <div class="col-md-6">
+      <h4>Lista de Facturas</h4>
+      <ul class="list-group">
+        <li
+          class="list-group-item"
+          *ngFor="let factura of facturas; let i = index"
+          [class.active]="i == currentIndex"
+          (click)="setActiveFactura(factura, i)"
+        >
+          Fac. núm. {{ factura.numFactura }}, {{ factura.nomCliente }} 
+        </li>
+      </ul>
+
+    </div>
+    <div class="col-md-6">
+      <app-factura-details
+        [viewMode]="false"
+        [currentFactura]="currentFactura"
+      ></app-factura-details>
+    </div>
+  </div>
+```
+
+**COMPONENTE CONSULTAR EL DETALLA DE UNA FACTURA**
+
+Este componente llamará el método del service creado methods:
+
+* get()
+* delete()
+* update()
+
+Debemos modificar el **components/factura-details/factura-details.component.ts**
 
 ```
+import { Component, Input, OnInit } from '@angular/core';
+import { FacturaService } from 'src/app/services/factura.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Factura } from 'src/app/models/factura.model';
+
+
+@Component({
+  selector: 'app-factura-details',
+  templateUrl: './factura-details.component.html',
+  styleUrls: ['./factura-details.component.css']
+})
+export class FacturaDetailsComponent implements  OnInit {
+
+  @Input() viewMode = false;
+
+  @Input() currentFactura: Factura = {
+    numFactura: 1,
+    nomCliente: '',
+    dirCliente: '',
+    telCliente: 0
+  };
+  
+  message = '';
+
+  constructor(
+    private facturaService: FacturaService,
+    private route: ActivatedRoute,
+    private router: Router) { }
+
+  ngOnInit(): void {
+    console.log("Prueba");
+    if (!this.viewMode) {
+      this.message = '';
+      this.getFactura(this.route.snapshot.params["id"]);
+    }
+  }
+
+  getFactura(id: string): void {
+    this.facturaService.get(id)
+      .subscribe({
+        next: (data: any) => {
+          this.currentFactura = data;
+          console.log(data);
+        },
+        error: (e: any) => console.error(e)
+      });
+  }
+
+
+  updateFactura(): void {
+    this.message = '';
+
+    this.facturaService.update(this.currentFactura._id, this.currentFactura)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.message = res.message ? res.message : 'La factura fue modificada correctamente!';
+        },
+        error: (e) => console.error(e)
+      });
+  }
+
+  deleteFactura(): void {
+    this.facturaService.delete(this.currentFactura._id)
+      .subscribe({
+        next: (res) => {
+          console.log(res);
+          this.router.navigate(['/facturas']);
+        },
+        error: (e) => console.error(e)
+      });
+      this.viewMode =true;
+      this.currentFactura._id = false;
+  }
+
+}
+```
+
+y el archivo HTML  **components/factura-details/factura-details.component.html**
+
+```
+<div *ngIf="viewMode; else editable">
+    <div *ngIf="currentFactura._id">
+      <h4>Detalle de factura</h4>
+      <div>
+        <label><strong>Número Facturasss:</strong></label> 
+        {{ currentFactura.numFactura }}
+      </div>
+      <div>
+        <label><strong>Nombre del cliente:</strong></label>
+        {{ currentFactura.nomCliente }}
+      </div>
+      <div>
+        <label><strong>Dirección del cliente:</strong></label>
+        {{ currentFactura.dirCliente }}
+      </div>
+      <div>
+        <label><strong>Télefono del cliente:</strong></label>
+        {{ currentFactura.telCliente }}
+      </div>
+  
+      <a class="badge badge-warning" routerLink="/factura/{{ currentFactura._id }}">
+        Modificar
+      </a>
+    </div>
+  
+    <div *ngIf="!currentFactura">
+      <br />
+      <p>Selecciones una factura de la lista...</p>
+    </div>
+  </div>
+
+  <ng-template #editable>
+    <div *ngIf="currentFactura._id" class="edit-form">
+      <h4>Datos de las factura</h4>
+      <form>
+        <div class="form-group">
+          <label for="numFactura">Número de Factura</label>
+          <input
+            type="text"
+            class="form-control"
+            id="numFactura"
+            [(ngModel)]="currentFactura.numFactura"
+            name="numFactura"
+          />
+        </div>
+
+        <div class="form-group">
+            <label for="nomCliente">Nombre del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nomCliente"
+              [(ngModel)]="currentFactura.nomCliente"
+              name="nomCliente"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="dirCliente">Dirección del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="dirCliente"
+              [(ngModel)]="currentFactura.dirCliente"
+              name="dirCliente"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="telCliente">Teléfono del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="telCliente"
+              [(ngModel)]="currentFactura.telCliente"
+              name="telCliente"
+            />
+        </div>
+
+
+
+      </form>
+  
+      
+      <br>
+      <button class="btn btn-danger" (click)="deleteFactura()">
+        Eliminar Facutra
+      </button>
+      &nbsp;
+      <button class="btn btn-success" (click)="updateFactura()">
+        Modificar Factura
+      </button>
+
+      <br>
+      <br>
+      <div *ngIf="message">
+        <div class="alert alert-success" role="alert">
+            <p>{{message}}</p>
+        </div>
+      </div>  
+
+    </div>
+  
+    <div *ngIf="!currentFactura._id">
+      <p></p>
+    </div>
+  </ng-template>
+
+```
+
+## Ejecución del proyecto
+
+Para ejecutar el proyecto se debe ejecutar el comando en la terminal ng serve
 
 
 
