@@ -5,6 +5,7 @@ Para la presente guía de debe tener instalado y ejecutando en su sistema operat
 * [Instalador de Node JS](https://nodejs.org/es/download/)
 * [Instalador de Mongo DB](https://docs.mongodb.com/manual/installation/)
 * [Instalador de Visual Studio Code](https://code.visualstudio.com/)
+* [PostMan](https://www.postman.com/downloads/)
 ## Nota aclaratoria
 Para este tutorial se realizarán dos proyectos, el backend (servidor - proyecto Node) y el frontend (cliente - proyecto de angular) por lo que ambos proyecto son individuales y en carpetas separadas. Ambas carpetas pueden estar contenidas en una carpeta superior, pero es importante aclarar que son dos proyectos completamente independientes.
 # Explicación del ejercicio
@@ -106,7 +107,7 @@ Se deberá crea un archivo llamado "facturaController.js" en la carpeta de contr
 
 ```
 //Utilización del modelo de factura
-const FacturaModel = require("../models/Post");
+const FacturaModel = require("../models/factura");
 
 //Método para obtener las facturas
 module.exports.get = async (req, res, next) => {
@@ -190,6 +191,97 @@ PORT=8080
 MONGODB_DATABASE=mongodb://127.0.0.1/facturacion
 ```
 ![](https://fyourd.co/utn/paso8.png)
+
+### Codificación del archivo app.js
+
+El archivo principal y en donde de deben configurar la conexión en la base de datos y configuración del express como el servidor 
+```
+const dotEnv = require("dotenv");
+const express = require("express");
+const cors = require("cors");
+const logger = require("morgan");
+const chalk = require("chalk");
+const mongoose = require("mongoose");
+const app = express();
+const passport = require('passport');
+
+// Routes
+
+const facturasRouter = require("./routes/facturaRoutes");
+
+// esta linea ayuda a leer la configuracion que tenemos en el archivo .env
+dotEnv.config();
+
+// definimos el uri de la base de datos definido en el archivo .env
+const mongoDB = process.env.MONGODB_DATABASE;
+
+// se conecta a la base de datos
+mongoose.connect(mongoDB, { useNewUrlParser: true, useUnifiedTopology: true });
+
+// esta es la conexión a la base de datos la cual usaremos para detectar errores o conexiones
+const db = mongoose.connection;
+
+//  reporta un error en la conexión
+db.on("error", console.error.bind(console, "MongoDB connection error"));
+
+//  cuando se conecta a la BD monstrara este mensaje
+db.once("open", () => console.log("Connected Successfully to DB " + mongoDB));
+
+// se define el puerto que va a escuchar basado en el archivo de configuración .env
+const port = process.env.PORT || 3000;
+
+// usamos el middleware cors para aceptar llamadas cors en nuestro servidor
+app.use(cors());
+// este middleware nos sirve para loggear las llamadas al servidor
+app.use(logger("dev"));
+
+// middleware para manejar requests y respuestas json
+app.use(express.json());
+app.use(
+  express.urlencoded({
+    extended: true,
+  })
+);
+
+// todas las rutas las definimos aqui
+app.use("/facturas/", facturasRouter);
+
+
+// iniciamos nuestro servidor
+app.listen(port, () => {
+  console.log(
+    `${chalk.green("✓")} App is running at ${chalk.bgGreen(
+      `http://localhost:${port}`
+    )}`
+  );
+  console.log("Press CTRL-C to stop\n");
+});
+
+```
+
+![](https://fyourd.co/utn/paso9.png)
+
+### Configuración de ejecución del proyecto con nodemon
+
+Para ejecutar el proyecto de tal forma que se compile el proyecto y se ejecute cada vez que algún archivo sea modificado, por lo que se debe modificar el archivo **package.json**, agregando la siguiente línea de código para poder ejecutar el proyecto con **npm run develop**:
+```
+"develop": "nodemon app.js"
+```
+![](https://fyourd.co/utn/paso10.png)
+
+### Ejecución del proyecto
+
+Para ejecutar el proyecto se debe ejecutar el comando configurado en el  **package.json** con el comando **npm run develop** en la terminal 
+
+![](https://fyourd.co/utn/paso11.png)
+
+### Pruebas del proyecto con postman
+
+Se deben probar los endPoint creados para el proyecto, para lo cual vamos a utilizar el software post man
+
+
+
+
 
 
 
