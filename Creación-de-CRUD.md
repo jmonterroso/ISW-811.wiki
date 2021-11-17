@@ -466,6 +466,109 @@ Y debe de quedar se la siguiente manera
 ![](https://fyourd.co/utn/paso21.png)
 
 
+### Agregar la barra de navegación al proyecto
+
+Vamos a abrir el archivo **src/app.component.html**, este archivo tiene el root container para nuestra aplicación, y va a contener la barra de navegación, por lo que deberá reemplazar el código por el siguiente (**Note que routerLink posee las rutas definidas**):
+
+```
+
+<div>
+  <nav class="navbar navbar-expand navbar-dark bg-dark">
+    <a href="#" class="navbar-brand">ISW-811</a>
+    <div class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a routerLink="facturas" class="nav-link">Facturas</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="facturas/add" class="nav-link">Agrear Factura</a>
+      </li>
+    </div>
+  </nav>
+
+  <div class="container mt-3">
+    <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+    <!-- * * * * * * * * * * * The content above * * * * * * * * * * * -->
+    <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+    <!-- * * * * * * * * * * and can be replaced. * * * * * * * * * * * -->
+    <router-outlet></router-outlet>
+    <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+    <!-- * * * * * * * * * * End of Placeholder * * * * * * * * * * * -->
+    <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+  </div>
+</div>
+
+```
+![](https://fyourd.co/utn/paso22.png)
+
+### Definición de los modelos
+
+Nuestra clase modelo principal será Factura y será exportada en factura.model.ts con 4 campos:
+
+* numFactura
+* nomCliente
+* dirCliente
+* telCliente
+
+
+En el archivo models/factura.model.ts
+
+```
+export class Factura {
+    id?: any;
+    numFactura?: number;
+    nomCliente?: string;
+    dirCliente?: string;
+    telCliente?: number;
+}
+```
+![](https://fyourd.co/utn/paso23.png)
+
+
+### Creación del servicio para consumir las funciones del API 
+
+El servicio usara la librería Angular HTTPClient para enviar solicitudes (requests) HTTP, va a poder notar que son ls funciones incluidas en las operaciones básicas del CRUD.
+
+El archivo a modificar es el **services/factura.service.ts**
+
+```
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Factura } from '../models/factura.model';
+
+const baseUrl = 'http://localhost:8080/facturas/';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TutorialService {
+
+  constructor(private http: HttpClient) { }
+
+  getAll(): Observable<Factura[]> {
+    return this.http.get<Factura[]>(baseUrl);
+  }
+
+  get(id: any): Observable<Factura> {
+    return this.http.get(`${baseUrl}/${id}`);
+  }
+
+  create(data: any): Observable<any> {
+    return this.http.post(baseUrl, data);
+  }
+
+  update(id: any, data: any): Observable<any> {
+    return this.http.put(`${baseUrl}/${id}`, data);
+  }
+
+  delete(id: any): Observable<any> {
+    return this.http.delete(`${baseUrl}/${id}`);
+  }
+
+}
+
+
 
 
 
