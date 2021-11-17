@@ -44,5 +44,113 @@ Para iniciar el proyecto desde la terminal vamos a proceder a crear el proyecto 
 
 ![](https://fyourd.co/utn/paso3.png)
 
+### Estructura inicial
+Deberá crear el archivo "app.js" y la estructura de carpetas que se van a utilizar en ejemplo (rutas, modelos y controladores)
+
+![](https://fyourd.co/utn/paso4.png)
+
+### Instalación de librerías 
+Para el ejemplo son requeridas unas serie de librerías:
+
+* dotenv:  Libraría la cual nos permitirá leer estas variables desde un archivo llamado .env, para posteriormente cargar las variables de entorno en la variable process.env
+* express: Se ha convertido en el marco de servidor estándar para node.js. Express es la parte de backend en lo conocido como MEAN stack.
+* cors:  CORS es un paquete node.js para proporcionar un middleware Connect / Express que se puede usar para habilitar CORS con varias opciones
+* morgan: Es otro middleware de registro de solicitudes HTTP para Node.js. Simplifica el proceso de registro de solicitudes en su aplicación. Puede pensar en Morgan como un ayudante que recopila registros de su servido
+* chalk: Una libraría que nos ayude a dar un formato personalizado a los mensajes de Node.js
+* mongoose:  Mongoose es una libraría de JavaScript que le permite definir esquemas con datos fuertemente tipados con MongoDB
+* passport: Passport es un middleware de autenticación para Node.js
+* passport-jwt: Este módulo le permite autenticar EndPoints utilizando un token web JSON. Está destinado a ser utilizado para proteger EndPoints RESTful sin sesiones.
+* bcrypt-nodejs: Librearía utilizada para la encriptación de clases
+* jsonwebtoken: Para el manejo de los JWT
+* nodemon: Nodemon permite recargar la página cada vez que detecta un cambio en el editor sin necesidad de inicializar continuamente el proyecto
+
+Las cuales se deben instalar en la misma carpeta del servidor (server) desde la terminal con el siguiente comando
+
+```
+npm install dotenv express cors morgan chalk mongoose nodemon passport passport-jwt bcrypt-nodejs jsonwebtoken --save
+```
+
+### Creación del modelo factura
+Se deberá crea un archivo llamado "factura.js" en la carpeta de modelos (models) y con el siguiente código
+
+```
+//Uso de la libreía Mongoose
+const { Schema, model } = require("mongoose");
+
+//Creación del esquema de factura
+const FacturaSchema = new Schema(
+  {
+    numFactura: {
+      type: Number,
+      unique: true,
+      required: true,
+    },
+    nomCliente: String,
+    dirCliente: String,
+    telCliente: Number
+  },
+  { timestamps: true } //fechas de creación y modificación
+);
+
+//Creación del modelo, que sería el que une el esquema 
+//con la colección de documentos en mongo
+const FacturaModel = model("Facturas", FacturaSchema);
+
+//Hace visible en modelo con el module.exports
+module.exports = FacturaModel;
+```
+![](https://fyourd.co/utn/paso5.png)
+
+### Creación del controlador de factura
+Se deberá crea un archivo llamado "facturaController.js" en la carpeta de controladores (controllers) y con el siguiente código
+
+```
+//Utilización del modelo de factura
+const FacturaModel = require("../models/Post");
+
+//Método para obtener las facturas
+module.exports.get = async (req, res, next) => {
+  const facturas = await FacturaModel.find().exec();
+  res.json(facturas);
+};
+
+//Método para obtener una facturas por ID
+module.exports.getById = async (req, res, next) => {
+  const id = req.params.id;
+  const factura = await FacturaModel.findOne({ _id: id });
+  res.json(factura);
+};
+
+//Método para crear las facturas
+module.exports.create = (req, res, next) => {
+  const facturaModel = new FacturaModel( req.body );
+  facturaModel.save();
+  res.json(facturaModel);
+};
+
+//Método para eliminar las facturas
+module.exports.delete = async (req, res, next) => {
+  const factura = await FacturaModel.findByIdAndRemove(req.params.id);
+  // si factura es null significa que no existe el registro
+  if (factura) {
+    res.json({ result: "Factura borrada correctamente", factura });
+  } else {
+    res.json({ result: "ID de la factura no existe en los documentos de la BD", factura });
+  }
+};
+
+//Método para modificar las facturas
+module.exports.update = async (req, res, next) => {
+  const factura = await FacturaModel.findOneAndUpdate(
+    { _id: req.params.id },
+    req.body,     // ==> {numFactura: numFactura, nomCliente: nomCliente, dirCliente:dirCliente, telCliente:telCliente}
+    { new: true } // retornar el registro que hemos modificado con los nuevos valores
+  );
+  res.json(factura);
+};
+
+
+```
+![](https://fyourd.co/utn/paso6.png)
 
 
