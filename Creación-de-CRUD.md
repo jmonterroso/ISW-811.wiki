@@ -1008,8 +1008,9 @@ y el archivo HTML  **components/factura-details/factura-details.component.html**
 
 ## Ejecución del proyecto
 
-Para ejecutar el proyecto se debe ejecutar el comando en la terminal ng serve
+Para ejecutar el proyecto se debe ejecutar el comando en la terminal **ng serve**
 
+![](https://fyourd.co/utn/paso33.png)
 
 
 
