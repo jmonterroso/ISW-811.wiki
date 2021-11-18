@@ -1,4 +1,3 @@
-# Creación de un CRUD en Nodo JS (server) y Angular (cliente)
 Esta guía tiene como objetivo crear un CRUD con Node JS y Angular
 ## Requisitos
 Para la presente guía de debe tener instalado y ejecutando en su sistema operativo Node JS y Mongo DB
