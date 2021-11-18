@@ -306,7 +306,7 @@ Para la interfaz de usuario se utilizará el Angular y el proyecto quedará en l
 
 ## Instalación de Angular
 
-Primero de debe instalar Angular CLI para la creación del proyecto
+Primero de debe instalar Angular CLI para la creación del proyecto (en la terminal como administrador)
 
 ```
 npm install -g @angular/cli
@@ -406,15 +406,16 @@ Por lo que se deberá modificar el archivo **app-routing.module.ts**
 ```
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+
 import { FacturaListComponent } from './components/factura-list/factura-list.component';
 import { FacturaDetailsComponent } from './components/factura-details/factura-details.component';
 import { AddFacturaComponent } from './components/add-factura/add-factura.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'facturas', pathMatch: 'full' },
-  { path: 'facturas', component: FacturaListComponent },
-  { path: 'facturas/:id', component: FacturaDetailsComponent },
-  { path: 'facturas/add', component: AddFacturaComponent }
+  {path: '', redirectTo: 'facturas', pathMatch:'full'},
+  {path: 'facturas', component:FacturaListComponent},
+  {path: 'facturas/:id', component:FacturaDetailsComponent},
+  {path: 'add', component:AddFacturaComponent}  
 ];
 
 @NgModule({
@@ -422,6 +423,7 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
+
 ```
 
 ![](https://fyourd.co/utn/paso20.png)
@@ -480,7 +482,7 @@ Vamos a abrir el archivo **src/app.component.html**, este archivo tiene el root 
         <a routerLink="facturas" class="nav-link">Facturas</a>
       </li>
       <li class="nav-item">
-        <a routerLink="facturas/add" class="nav-link">Agrear Factura</a>
+        <a routerLink="facturas/add" class="nav-link">Agregar Factura</a>
       </li>
     </div>
   </nav>
@@ -640,40 +642,68 @@ export class AddFacturaComponent implements OnInit {
 Y el archivo **components/add-factura/add-factura.component.html** debe contener el siguiente código
 ```
 <div>
-  <div class="submit-form">
-    <div *ngIf="!submitted">
-      <div class="form-group">
-        <label for="title">Title</label>
-        <input
-          type="text"
-          class="form-control"
-          id="title"
-          required
-          [(ngModel)]="tutorial.title"
-          name="title"
-        />
+    <div class="submit-form">
+      <div *ngIf="!submitted">
+
+
+        <div class="form-group">
+            <label for="numFactura">Número de factura</label>
+            <input
+              type="text"
+              class="form-control"
+              id="numFactura"
+              required
+              [(ngModel)]="factura.numFactura"
+              name="numFactura"
+            />
+        </div>
+
+
+        <div class="form-group">
+            <label for="nomCliente">Nombre del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nomCliente"
+              required
+              [(ngModel)]="factura.nomCliente"
+              name="nomCliente"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="dirCliente">Dirección del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="dirCliente"
+              required
+              [(ngModel)]="factura.dirCliente"
+              name="dirCliente"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="telCliente">Teléfono del cliente</label>
+            <input
+              type="text"
+              class="form-control"
+              id="telCliente"
+              required
+              [(ngModel)]="factura.telCliente"
+              name="telCliente"
+            />
+        </div>
+        <br>
+        <button (click)="saveFactura()" class="btn btn-success">Guardar Factura</button>
       </div>
-
-      <div class="form-group">
-        <label for="description">Description</label>
-        <input
-          class="form-control"
-          id="description"
-          required
-          [(ngModel)]="tutorial.description"
-          name="description"
-        />
+  
+      <div *ngIf="submitted">
+        <h4>Los datos de la factura fueron enviados correctamente!</h4>
+        <button class="btn btn-success" (click)="newFactura()">Agregar nueva factura</button>
       </div>
-
-      <button (click)="saveTutorial()" class="btn btn-success">Submit</button>
-    </div>
-
-    <div *ngIf="submitted">
-      <h4>Tutorial was submitted successfully!</h4>
-      <button class="btn btn-success" (click)="newTutorial()">Add</button>
     </div>
   </div>
-</div>
 ```
 
 y una pequeña modificación en el css de componente (**components/add-tutorial/add-tutorial.component.css**) para que el formulario no abarque toda la página
