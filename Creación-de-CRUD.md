@@ -281,23 +281,23 @@ Se deben probar los endPoint creados para el proyecto, para lo cual vamos a util
 
 **Insertar Factura**
 
-![](https://fyourd.co/utn/paso10.png)
+![](https://fyourd.co/utn/paso12.png)
 
 **Consultar Facturas**
 
-![](https://fyourd.co/utn/paso10.png)
+![](https://fyourd.co/utn/paso13.png)
 
 **Consulta Facturas por ID**
 
-![](https://fyourd.co/utn/paso10.png)
+![](https://fyourd.co/utn/paso14.png)
 
 **Modificar una factura por ID**
 
-![](https://fyourd.co/utn/paso10.png)
+![](https://fyourd.co/utn/paso15.png)
 
 **Eliminar una factura por ID**
 
-![](https://fyourd.co/utn/paso10.png)
+![](https://fyourd.co/utn/paso16.png)
 
 
 # Creación del FrontEnd (Proyecto en Angular)
