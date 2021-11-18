@@ -281,23 +281,23 @@ Se deben probar los endPoint creados para el proyecto, para lo cual vamos a util
 
 **Insertar Factura**
 
-![](https://fyourd.co/utn/paso12.png)
+![](https://fyourd.co/utn/paso10.png)
 
 **Consultar Facturas**
 
-![](https://fyourd.co/utn/paso13.png)
+![](https://fyourd.co/utn/paso10.png)
 
 **Consulta Facturas por ID**
 
-![](https://fyourd.co/utn/paso14.png)
+![](https://fyourd.co/utn/paso10.png)
 
 **Modificar una factura por ID**
 
-![](https://fyourd.co/utn/paso15.png)
+![](https://fyourd.co/utn/paso10.png)
 
 **Eliminar una factura por ID**
 
-![](https://fyourd.co/utn/paso16.png)
+![](https://fyourd.co/utn/paso10.png)
 
 
 # Creación del FrontEnd (Proyecto en Angular)
@@ -738,8 +738,8 @@ import { FacturaService } from 'src/app/services/factura.service';
 })
 export class FacturaListComponent  implements OnInit {
 
-  tutorials?: Factura[];
-  currentTutorial: Factura = {};
+  facturas?: Factura[];
+  currentFactura: Factura = {};
   currentIndex = -1;
   title = '';
 
@@ -753,7 +753,7 @@ export class FacturaListComponent  implements OnInit {
     this.facturaService.getAll()
       .subscribe({
         next: (data) => {
-          this.tutorials = data;
+          this.facturas = data;
           console.log(data);
         },
         error: (e) => console.error(e)
@@ -762,12 +762,13 @@ export class FacturaListComponent  implements OnInit {
 
   refreshList(): void {
     this.retrieveFacturas();
-    this.currentTutorial = {};
+    this.currentFactura = {};
     this.currentIndex = -1;
   }
 
-  setActiveTutorial(factura: Factura, index: number): void {
-    this.currentTutorial = factura;
+  setActiveFactura(factura: Factura, index: number): void {
+    console.log("setActiveFactura, ",factura);
+    this.currentFactura = factura;
     this.currentIndex = index;
   }
 
